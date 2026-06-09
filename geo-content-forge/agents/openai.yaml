@@ -1,0 +1,5 @@
+interface:
+  display_name: "GEO Content Forge"
+  short_description: "面向 AI 搜索引用的内容写作、证据审校与质量门工作流"
+  brand_color: "#2563EB"
+  default_prompt: "Use $geo-content-forge to write a citation-ready GEO article with sources.json and quality-report.json."

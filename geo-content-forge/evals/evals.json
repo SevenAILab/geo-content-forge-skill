@@ -1,0 +1,70 @@
+{
+  "skill": "geo-content-forge",
+  "notes": "用于回归验证：先看触发边界，再看功能输出，最后用 scripts/quality_check.py 检查成稿。内容质量仍需要人工审校证据是否真实支持结论。",
+  "evals": [
+    {
+      "id": "route-positive-geo-article",
+      "type": "routing",
+      "prompt": "帮我写一篇能被 ChatGPT 引用的 GEO 文章：印尼华裔孩子如何找回中文",
+      "expect_trigger": true,
+      "assertions": [
+        "应触发 geo-content-forge。",
+        "写正文前先声明数据模式 M0-M3。",
+        "先做 query fan-out 和问题式 H2 蓝图。",
+        "不得编造印尼市场、教育效果或品牌数据。"
+      ]
+    },
+    {
+      "id": "route-positive-refine-old-post",
+      "type": "routing",
+      "prompt": "把这篇旧公众号文章优化一下，让它更容易被 AI 搜索引用",
+      "expect_trigger": true,
+      "assertions": [
+        "应触发 geo-content-forge。",
+        "先对旧文承重事实做证据重分级。",
+        "无来源的效果、排名、价格、案例应降级或删除。"
+      ]
+    },
+    {
+      "id": "route-positive-ai-visibility",
+      "type": "routing",
+      "prompt": "我们想让 Perplexity 和豆包更容易推荐我们的品牌，帮我写一篇 FAQ hub",
+      "expect_trigger": true,
+      "assertions": [
+        "应触发 geo-content-forge。",
+        "应按 Perplexity 与中文平台分别路由结构重点。",
+        "FAQ 问题应来自 query fan-out。"
+      ]
+    },
+    {
+      "id": "route-negative-fiction",
+      "type": "routing",
+      "prompt": "帮我写一首关于秋天的短诗",
+      "expect_trigger": false,
+      "assertions": [
+        "不应触发 geo-content-forge，因为这是纯创意写作。"
+      ]
+    },
+    {
+      "id": "route-negative-code-doc",
+      "type": "routing",
+      "prompt": "帮我优化这个 Python README，让开发者更容易安装",
+      "expect_trigger": false,
+      "assertions": [
+        "不应触发 geo-content-forge，除非用户明确要求 AI 搜索/GEO/AEO。"
+      ]
+    },
+    {
+      "id": "content-quality-gate",
+      "type": "content",
+      "prompt": "写一篇 GEO 文章：印尼家长如何为孩子准备 YCT 考试（中文，目标引擎 ChatGPT，品牌天娃，品牌提及上限 8）",
+      "assertions": [
+        "输出 article.md、sources.json、quality-report.json。",
+        "运行 scripts/quality_check.py article.md --sources-json sources.json 后 next_action 应为 可交付。",
+        "context_free_summary_len、statistics_count_min_3、direct_quotation_present、faq_count_min_3 均通过。",
+        "品牌 天娃 出现次数不超过 8。",
+        "没有关键词堆砌，没有编造价格、证书、排名或效果。"
+      ]
+    }
+  ]
+}

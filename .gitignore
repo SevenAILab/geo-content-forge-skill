@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+quality-report.json
+sources-audit.json
+*.tmp
